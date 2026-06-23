@@ -1,0 +1,11 @@
+{
+  "plugins": {
+    "awesome": {
+      "options": {
+        "reportName": "API Automation Testing",
+        "reportLanguage": "en",
+        "groupBy": ["epic", "feature", "story"]
+      }
+    }
+  }
+}

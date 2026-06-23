@@ -1,0 +1,791 @@
+{
+  "info": {
+    "_postman_id": "b9975378-b373-4f11-a9e0-8a0f4bf6fa66",
+    "name": "api-testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "22711676",
+    "_collection_link": "https://go.postman.co/collection/22711676-b9975378-b373-4f11-a9e0-8a0f4bf6fa66?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "[POST] Update Password Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"token\": \"{{token}}\",\r\n    \"password\": \"{{valid_password}}\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/update-password-sign-up",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "update-password-sign-up"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Update Password Reset",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"token\": \"invalid\",\r\n    \"password\": \"{{valid_password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/update-password-reset",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "update-password-reset"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Refresh token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"refresh_token\" : \"{{refresh_token}}\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/refresh-token",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "refresh-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[GET] Get role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/role",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "role"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "rtoken-id",
+                "value": "{{refresh_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/logout",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Sign Up",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "var random_email = pm.environment.replaceIn(\"{{$randomEmail}}\")\r",
+                  "\r",
+                  "pm.environment.set(\"random_email\", random_email.toLowerCase())"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"verify_key\": \"{{random_email}}\",\r\n    \"test_flag\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/sign-up",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "sign-up"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Reset Password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user_email\": \"{{random_email}}\",\r\n    \"test_flag\": true\r\n}"
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/reset-password",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Sign In",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"user_email\": \"{{user_email}}\",\r\n    \"user_password\": \"{{valid_password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/sign-in",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "sign-in"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Verify OTP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if(pm.response.code == 200){\r",
+                  "    pm.collectionVariables.set(\"token\", pm.response.json().data.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"verify_key\": \"{{random_email}}\",\r\n    \"verify_code\": \"12345A\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/verify-otp",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "verify-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[POST] Change Password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"old_password\": \"{{valid_password}}\",\r\n    \"new_password\": \"{{valid_password}}\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/update-password",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "update-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[GET] Validate token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseIdentityUrl}}/auth/validate?token={{access_token}}&client_id=event-ticket",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "auth",
+                "validate"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}"
+                },
+                {
+                  "key": "client_id",
+                  "value": "event-ticket"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Event",
+      "item": [
+        {
+          "name": "Admin",
+          "item": [
+            {
+              "name": "[GET] Get Pending Events",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{admin_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseCoreUrl}}/admin/events/pending",
+                  "host": [
+                    "{{baseCoreUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "events",
+                    "pending"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "[POST] PublishEvent",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseCoreUrl}}/admin/events/{{event_id}}/publish",
+                  "host": [
+                    "{{baseCoreUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "events",
+                    "{{event_id}}",
+                    "publish"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Public",
+          "item": [
+            {
+              "name": "[GET] Get public events - valid",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseCoreUrl}}/events",
+                  "host": [
+                    "{{baseCoreUrl}}"
+                  ],
+                  "path": [
+                    "events"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "[GET] Get event",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseCoreUrl}}/events/26",
+                  "host": [
+                    "{{baseCoreUrl}}"
+                  ],
+                  "path": [
+                    "events",
+                    "26"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Organizer",
+          "item": [
+            {
+              "name": "[POST] Create event",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseCoreUrl}}/organizer/events",
+                  "host": [
+                    "{{baseCoreUrl}}"
+                  ],
+                  "path": [
+                    "organizer",
+                    "events"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "[PUT] Update Event",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseCoreUrl}}/organizer/events/1668",
+                  "host": [
+                    "{{baseCoreUrl}}"
+                  ],
+                  "path": [
+                    "organizer",
+                    "events",
+                    "1668"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "[POST] Submit event",
+              "request": {
+                "method": "POST",
+                "header": []
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "[PUT] Update self info",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gender\": null,\r\n    \"date_of_birth\": \"2000-01-01\",\r\n    \"name\": \"Hung\",\r\n    \"phone_number\": \"09812345678\"\r\n}  ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseIdentityUrl}}/user/self",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "user",
+                "self"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[GET] Get self info",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": " ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseIdentityUrl}}/user/self",
+              "host": [
+                "{{baseIdentityUrl}}"
+              ],
+              "path": [
+                "user",
+                "self"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "[POST] Upload file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "fc6cd078-9ad1-4940-9336-d1f337b23cc8",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUploadUrl}}/upload",
+              "host": [
+                "{{baseUploadUrl}}"
+              ],
+              "path": [
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Session",
+      "item": [
+        {
+          "name": "[POST] Create session",
+          "request": {
+            "method": "POST",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "[GET] Get session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseCoreUrl}}/events/{{event_id}}/sessions",
+              "host": [
+                "{{baseCoreUrl}}"
+              ],
+              "path": [
+                "events",
+                "{{event_id}}",
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[PUT] Update session",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"sessions\": [\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-01 09:00:00\",\r\n      \"end\": \"2026-07-01 12:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_1_standard\",\r\n          \"price\": 150000.0,\r\n          \"max_quantity\": 100,\r\n          \"description\": \"Standard entry for opening session\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 4,\r\n          \"ticket_sales_start\": \"2026-06-20 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-06-30 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-01 14:00:00\",\r\n      \"end\": \"2026-07-01 17:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_2_vip\",\r\n          \"price\": 500000.0,\r\n          \"max_quantity\": 30,\r\n          \"description\": \"VIP access with premium seating\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 2,\r\n          \"ticket_sales_start\": \"2026-06-20 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-06-30 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-02 09:00:00\",\r\n      \"end\": \"2026-07-02 12:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_3_earlybird\",\r\n          \"price\": 120000.0,\r\n          \"max_quantity\": 150,\r\n          \"description\": \"Discounted morning pass\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 5,\r\n          \"ticket_sales_start\": \"2026-06-20 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-01 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-02 13:30:00\",\r\n      \"end\": \"2026-07-02 16:30:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_4_workshop\",\r\n          \"price\": 250000.0,\r\n          \"max_quantity\": 50,\r\n          \"description\": \"Hands-on tech laboratory entry\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 2,\r\n          \"ticket_sales_start\": \"2026-06-21 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-01 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-03 10:00:00\",\r\n      \"end\": \"2026-07-03 12:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_5_student\",\r\n          \"price\": 75000.0,\r\n          \"max_quantity\": 200,\r\n          \"description\": \"Valid student ID required at gate\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 1,\r\n          \"ticket_sales_start\": \"2026-06-21 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-02 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-03 15:00:00\",\r\n      \"end\": \"2026-07-03 18:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_6_general\",\r\n          \"price\": 180000.0,\r\n          \"max_quantity\": 120,\r\n          \"description\": \"General admission pass\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 4,\r\n          \"ticket_sales_start\": \"2026-06-22 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-02 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-04 09:00:00\",\r\n      \"end\": \"2026-07-04 11:30:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_7_panel\",\r\n          \"price\": 200000.0,\r\n          \"max_quantity\": 80,\r\n          \"description\": \"Q&A expert panel discussions\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 3,\r\n          \"ticket_sales_start\": \"2026-06-22 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-03 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-04 13:00:00\",\r\n      \"end\": \"2026-07-04 16:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_8_networking\",\r\n          \"price\": 300000.0,\r\n          \"max_quantity\": 60,\r\n          \"description\": \"Includes complimentary drinks & snacks\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 2,\r\n          \"ticket_sales_start\": \"2026-06-23 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-03 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-05 10:00:00\",\r\n      \"end\": \"2026-07-05 13:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_9_keynote\",\r\n          \"price\": 350000.0,\r\n          \"max_quantity\": 250,\r\n          \"description\": \"Main auditorium keynote event\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 5,\r\n          \"ticket_sales_start\": \"2026-06-23 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-04 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-05 14:30:00\",\r\n      \"end\": \"2026-07-05 17:30:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_10_closing\",\r\n          \"price\": 160000.0,\r\n          \"max_quantity\": 110,\r\n          \"description\": \"Closing remarks and certificate handouts\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 4,\r\n          \"ticket_sales_start\": \"2026-06-24 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-04 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-06 09:00:00\",\r\n      \"end\": \"2026-07-06 12:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_11_week2_start\",\r\n          \"price\": 140000.0,\r\n          \"max_quantity\": 90,\r\n          \"description\": \"Week 2 introduction tracking track\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 4,\r\n          \"ticket_sales_start\": \"2026-06-24 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-05 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-06 14:00:00\",\r\n      \"end\": \"2026-07-06 17:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_12_advanced\",\r\n          \"price\": 400000.0,\r\n          \"max_quantity\": 40,\r\n          \"description\": \"Deep dive advanced systems session\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 2,\r\n          \"ticket_sales_start\": \"2026-06-25 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-05 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-07 09:00:00\",\r\n      \"end\": \"2026-07-07 12:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_13_bootcamp\",\r\n          \"price\": 600000.0,\r\n          \"max_quantity\": 25,\r\n          \"description\": \"Intense micro-bootcamp path access\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 1,\r\n          \"ticket_sales_start\": \"2026-06-25 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-06 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-07 13:00:00\",\r\n      \"end\": \"2026-07-07 15:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_14_seminar\",\r\n          \"price\": 110000.0,\r\n          \"max_quantity\": 130,\r\n          \"description\": \"Open hall interactive seminar\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 6,\r\n          \"ticket_sales_start\": \"2026-06-26 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-06 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-08 11:00:00\",\r\n      \"end\": \"2026-07-08 14:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_15_corporate\",\r\n          \"price\": 450000.0,\r\n          \"max_quantity\": 75,\r\n          \"description\": \"B2B focus corporate presentation pass\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 10,\r\n          \"ticket_sales_start\": \"2026-06-26 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-07 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-08 16:00:00\",\r\n      \"end\": \"2026-07-08 19:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_16_evening\",\r\n          \"price\": 135000.0,\r\n          \"max_quantity\": 85,\r\n          \"description\": \"Late evening tech showcase entry\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 3,\r\n          \"ticket_sales_start\": \"2026-06-27 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-07 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-09 09:00:00\",\r\n      \"end\": \"2026-07-09 12:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_17_qa\",\r\n          \"price\": 90000.0,\r\n          \"max_quantity\": 140,\r\n          \"description\": \"Open forum group Q&A session\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 4,\r\n          \"ticket_sales_start\": \"2026-06-27 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-08 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-09 14:00:00\",\r\n      \"end\": \"2026-07-09 17:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_18_demo\",\r\n          \"price\": 195000.0,\r\n          \"max_quantity\": 95,\r\n          \"description\": \"Live product sandbox demonstration\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 3,\r\n          \"ticket_sales_start\": \"2026-06-28 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-08 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-10 10:00:00\",\r\n      \"end\": \"2026-07-10 13:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_19_fintech\",\r\n          \"price\": 280000.0,\r\n          \"max_quantity\": 115,\r\n          \"description\": \"Fintech & Web3 focused track\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 4,\r\n          \"ticket_sales_start\": \"2026-06-28 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-09 23:59:59\"\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"session_id\": null,\r\n      \"start\": \"2026-07-10 15:00:00\",\r\n      \"end\": \"2026-07-10 18:00:00\",\r\n      \"tickets\": [\r\n        {\r\n          \"ticket_id\": null,\r\n          \"type_name\": \"ticket_session_20_grand_finale\",\r\n          \"price\": 700000.0,\r\n          \"max_quantity\": 50,\r\n          \"description\": \"All-access pass to the event grand finale\",\r\n          \"currency\": \"VND\",\r\n          \"max_per_order\": 2,\r\n          \"ticket_sales_start\": \"2026-06-29 00:00:00\",\r\n          \"ticket_sales_end\": \"2026-07-09 23:59:59\"\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseCoreUrl}}/organizer/events/abc/sessions",
+              "host": [
+                "{{baseCoreUrl}}"
+              ],
+              "path": [
+                "organizer",
+                "events",
+                "abc",
+                "sessions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          "const authType = pm.collectionVariables.get(\"auth_type\");",
+          "",
+          "switch(authType){",
+          "",
+          "    case \"USER\":",
+          "        const authRequest = {",
+          "            url: pm.environment.get(\"baseIdentityUrl\")+\"/auth/sign-in\",",
+          "            method: 'POST',",
+          "            header: { 'Content-Type': 'application/json' },",
+          "            body: {",
+          "                mode: 'raw',",
+          "                raw: JSON.stringify({",
+          "                    user_email: pm.environment.get(\"user_email\"),",
+          "                    user_password: pm.environment.get(\"valid_password\")",
+          "                })",
+          "            }",
+          "        };",
+          "",
+          "        pm.sendRequest(authRequest, (err, response) => {",
+          "            if (!err) {",
+          "                const token = response.json().data;",
+          "                pm.collectionVariables.set('access_token', token.access_token);",
+          "                pm.collectionVariables.set('refresh_token', token.refresh_token);",
+          "            }",
+          "        });",
+          "",
+          "        break;",
+          "",
+          "    case \"ADMIN\":",
+          "        const adminAuthRequest = {",
+          "            url: pm.environment.get(\"baseIdentityUrl\")+\"/auth/sign-in\",",
+          "            method: 'POST',",
+          "            header: { 'Content-Type': 'application/json' },",
+          "            body: {",
+          "                mode: 'raw',",
+          "                raw: JSON.stringify({",
+          "                    user_email: pm.environment.get(\"admin_email\"),",
+          "                    user_password: pm.environment.get(\"admin_password\")",
+          "                })",
+          "            }",
+          "        };",
+          "",
+          "        pm.sendRequest(adminAuthRequest, (err, response) => {",
+          "            if (!err) {",
+          "                const token = response.json().data;",
+          "                pm.collectionVariables.set('access_token', token.access_token);",
+          "                pm.collectionVariables.set('refresh_token', token.refresh_token);",
+          "            }",
+          "        });",
+          "        break;",
+          "",
+          "    case \"INVALID\":",
+          "        pm.collectionVariables.set(",
+          "            \"access_token\",",
+          "            \"invalid_token\"",
+          "        );",
+          "        break;",
+          "",
+          "    case \"NO_AUTH\":",
+          "        pm.collectionVariables.unset(",
+          "            \"access_token\"",
+          "        );",
+          "        break;",
+          "",
+          "    case \"EXPIRED\":",
+          "        pm.collectionVariables.set(\"access_token\", pm.environment.get(\"old_token\"))",
+          "        pm.collectionVariables.set(\"refresh_token\", pm.environment.get(\"old_refresh_token\"))",
+          "        break;",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "refresh_token",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "auth_type",
+      "value": ""
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ]
+}
